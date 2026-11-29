@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { useLoaderData, useNavigate } from "react-router";
 import UploadTransactionsComponent from "../../components/upload/upload-transactions";
 import BreadCrumbItem from "../../components/breadcrumb/breadcrumb-item.component";
@@ -18,10 +18,14 @@ const ImportJobFormView = () => {
     { i10n('page.nav.settings.import') }
   </div>
 
-  if (importJob && importJob.finished) {
-    success('page.user.profile.import.success')
-    navigate(`/upload/${ importJob.slug }/result`)
-  }
+  useEffect(() => {
+    if (importJob && importJob.finished) {
+      success('page.user.profile.import.success')
+      navigate(`/upload/${ importJob.slug }/result`)
+    }
+  }, [importJob])
+
+  if (importJob && importJob.finished) return <></>
 
   return <>
     <BreadCrumbs>

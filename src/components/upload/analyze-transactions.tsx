@@ -35,6 +35,7 @@ const AnalyzeTaskComponent = ({ slug, tasks }: { slug: string, tasks: ImportJobT
 const AnalyzeTransactions = ({ importJob }: { importJob: ImportJob }) => {
   const [tasks, setTasks] = useState<ImportJobTask[]>()
   const { warning } = useNotification()
+  const navigate = useNavigate()
 
   function loadTasks() {
     ImportJobRepository.tasks(importJob.slug)
@@ -43,6 +44,8 @@ const AnalyzeTransactions = ({ importJob }: { importJob: ImportJob }) => {
         if (e.status === 400 && (e.response?.data as any)?.message == 'Batch is not waiting for user tasks.') {
           setTasks(undefined)
           setTimeout(loadTasks, 1500)
+        } else if (e.status === 410) {
+          navigate(`/upload/${importJob.slug}/result`)
         } else {
           warning('page.user.profile.import.error')
         }
