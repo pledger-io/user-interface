@@ -17,7 +17,7 @@
     "primeicons": "^8.0.0",
     "primereact": ">=10.9.2 <11.0.0",
     "react": "^19.0.0",
-    "react-chartjs-2": "^5.3.0",
+    "react-chartjs-2": "^6.0.0",
     "react-dom": "^19.0.0",
     "react-hook-form": "^7.53.1",
     "react-oidc-context": "^3.3.0",
