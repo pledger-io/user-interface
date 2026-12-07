@@ -3057,9 +3057,9 @@ sonar-scanner@^3.1.0:
   integrity sha512-J7ZjMvHd9O1fcT/5V09QWaaSl2BbWx3F6O08spde82Namf9UB0GxRVIPiNbVsdKkoizHiSpTodo3vp2bAy91MA==
 
 spacetime@^7.6.2:
-  version "7.18.0"
-  resolved "https://registry.yarnpkg.com/spacetime/-/spacetime-7.18.0.tgz#0bec3199cd76a1c61aa34df93ed30a49afdca7c4"
-  integrity sha512-XDlOFsZ4CsHt4AeA2Xf6J0+g9Yc5BT40JXzP7hLHEDtecABCZoOdSbSMRuzkngiGkGgZqzZLxawsLBp8ALifvA==
+  version "7.19.0"
+  resolved "https://registry.yarnpkg.com/spacetime/-/spacetime-7.19.0.tgz#7c286eca49c81e8e34e71e3201d76243dbe1217f"
+  integrity sha512-uNeYW0fcjpz2RVAqrLbfS0XuJ/4T11P59zJ+WQOhAuV+9kFfQmpjOJ4gB48kGWUcsfl+6YbQvl7hNrgJqnwAlA==
 
 std-env@^4.3.0:
   version "4.3.0"
