@@ -45,7 +45,7 @@
     "sass-embedded": "^1.85.0",
     "sonar-scanner": "^3.1.0",
     "tailwindcss": "^4.0.7",
-    "typescript": "^7.0.2",
+    "typescript": "~6.0.3",
     "typescript-eslint": "8.74.0",
     "vite-plugin-static-copy": "^4.0.0",
     "vitest": "^5.0.0",

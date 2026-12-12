@@ -269,6 +269,32 @@ export type SpendingPattern = {
   metadata?: Record<string, any>;
 }
 
+export type HealthRating = 'AT_RISK' | 'FAIR' | 'GOOD' | 'EXCELLENT'
+
+export type HealthStatus = 'COMPLETE' | 'PROVISIONAL' | 'INSUFFICIENT_DATA'
+
+export type HealthComponent = {
+  type: 'SAVINGS_RATE' | 'DEBT_TO_INCOME' | 'BUDGET_ADHERENCE'
+  available: boolean
+  unavailableReason?: 'NO_INCOME' | 'NO_BUDGET' | null
+  value: number | null
+  score: number | null
+  weight: number
+  details: Record<string, unknown>
+}
+
+export type FinancialHealth = {
+  period: string
+  score: number | null
+  rating: HealthRating | null
+  status: HealthStatus
+  windowMonths: number
+  algorithmVersion: number
+  currency: string
+  computedAt: string
+  components: HealthComponent[]
+}
+
 export enum AvailableSetting {
   RecordSetPageSize='RecordSetPageSize',
   AutocompleteLimit='AutocompleteLimit',
