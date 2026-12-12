@@ -1,5 +1,6 @@
 import i18nRepository, { SupportedLocales } from "../core/repositories/i18n-repository";
 import { addLocale, localeOption } from "primereact/api";
+import financialHealthMessages from "./financial-health-messages";
 
 function getLocale(): SupportedLocales {
   const locale = localStorage.getItem('language')
@@ -14,9 +15,9 @@ export const i10n = (key: string): string => {
 
 // Preload all languages into the web-application
 const _ = async () => {
-  for (const language of ['en', 'nl', 'de']) {
-    const response = await i18nRepository.get(language as SupportedLocales)
-    addLocale(language, response)
+  for (const language of Object.keys(financialHealthMessages) as SupportedLocales[]) {
+    const response = await i18nRepository.get(language)
+    addLocale(language, { ...financialHealthMessages[language], ...response })
   }
 }
 
