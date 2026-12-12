@@ -1,6 +1,7 @@
 body {
     --app-body-background: rgb(41, 53, 73);
     --app-background: #374151;
+    --app-text-muted-color: #cbd5e1;
     --app-border-color: #d3c9c9;
     --app-header-background: #fff;
     --app-header-text: #000;
@@ -25,4 +26,7 @@ body {
     --ui-surface-card-border: #d3c9c9;
     --ui-badge-bg: rgba(147, 197, 253, 0.24);
     --ui-badge-color: #dbeafe;
+    --warning-color: #fbbf24;
+    --info-color: #93c5fd;
+    --success-color: #6ee7b7;
 }

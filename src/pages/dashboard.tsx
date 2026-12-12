@@ -4,6 +4,7 @@ import BreadCrumbs from "../components/breadcrumb/breadcrumb.component";
 import BalanceChart from "../components/dashboard/balance-chart";
 import BudgetBalance from "../components/dashboard/budget-balance";
 import CategoriesBalance from "../components/dashboard/categories-balance";
+import FinancialHealthCard from "../components/dashboard/financial-health-card";
 import Summary from "../components/dashboard/summary";
 import Grid from "../components/layout/grid.component";
 import DateRangeService from "../service/date-range.service";
@@ -21,6 +22,7 @@ const Dashboard = () => {
     </BreadCrumbs>
     <div className="px-2 flex flex-col gap-6 pb-4">
       <Summary range={ range } compareRange={ compareRange }/>
+      <FinancialHealthCard/>
 
       <section className="flex flex-col gap-4" aria-label="dashboard-charts">
         <BalanceChart range={ range }/>
