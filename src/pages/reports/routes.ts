@@ -7,6 +7,14 @@ const routes = {
   path: 'reports',
   children: [
     {
+      path: 'financial-health',
+      Component: lazy(() => import('./financial-health'))
+    },
+    {
+      path: 'financial-health/:year/:month',
+      Component: lazy(() => import('./financial-health'))
+    },
+    {
       id: 'budget-reports',
       path: 'monthly-budget',
       loader: async () => {

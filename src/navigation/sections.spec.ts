@@ -3,6 +3,7 @@ import { resolveActiveSection, sectionDestinationsFor } from "./sections";
 
 describe('resolveActiveSection', () => {
   it.each([
+    ['/reports/financial-health/2026/10', 'overview'],
     ['/dashboard', 'overview'],
     ['/reports/monthly-budget', 'overview'],
     ['/transactions/transfers', 'transactions'],
@@ -20,6 +21,13 @@ describe('resolveActiveSection', () => {
 })
 
 describe('sectionDestinationsFor', () => {
+  it('exposes financial health to the launcher', () => {
+    expect(sectionDestinationsFor('overview')).toContainEqual(expect.objectContaining({
+      id: 'overview.financial-health', to: '/reports/financial-health',
+      keywords: ['health', 'score', 'savings rate', 'debt']
+    }))
+  })
+
   it('contains upload and categories in transactions section', () => {
     const destinations = sectionDestinationsFor('transactions')
     expect(destinations.some(destination => destination.to === '/upload')).toBe(true)
