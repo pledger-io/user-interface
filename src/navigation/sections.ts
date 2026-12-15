@@ -113,6 +113,17 @@ export const sectionDestinations: SectionDestination[] = [
     matchPrefixes: ['/reports/monthly-category']
   },
   {
+    id: 'overview.financial-health',
+    section: 'overview',
+    to: '/reports/financial-health',
+    icon: 'mdi:heart-pulse',
+    labelKey: 'page.dashboard.health.title',
+    descriptionKey: 'page.reports.health.description',
+    keywords: ['health', 'score', 'savings rate', 'debt'],
+    aliases: ['financial health'],
+    matchPrefixes: ['/reports/financial-health']
+  },
+  {
     id: 'overview.insights',
     section: 'overview',
     to: '/reports/spending-insight',
