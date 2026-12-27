@@ -8,6 +8,7 @@ import CommandLauncher, { CommandAction } from "../components/layout/command-lau
 import Loading from "../components/layout/loading.component";
 import Sidebar from "../components/sidebar";
 import { i10n } from "../config/prime-locale";
+import { ImportReviewProvider } from "../context/import-review-context";
 import { NotificationProvider } from "../context/notification-context";
 import { ThemeProvider } from "../context/theme-context";
 import { SupportedLocales } from "../core/repositories/i18n-repository";
@@ -125,18 +126,20 @@ export function AuthenticatedComponent() {
             isOpen={ navigationOpen }
             onClose={ closeNavigation }
           />
-          <div className='flex min-h-0 grow flex-col'>
-            <AppShellHeader
-              onToggleNavigation={ toggleNavigation }
-              onOpenCommandLauncher={ () => setCommandLauncherOpen(true) }
-              sectionDestinations={ currentSectionDestinations }
-            />
-            <main className='min-h-0 grow overflow-y-auto'>
-              <Suspense fallback={ <SuspenseLoading/> }>
-                <Outlet/>
-              </Suspense>
-            </main>
-          </div>
+          <ImportReviewProvider active={ activeSection === 'transactions' }>
+            <div className='flex min-h-0 grow flex-col'>
+              <AppShellHeader
+                onToggleNavigation={ toggleNavigation }
+                onOpenCommandLauncher={ () => setCommandLauncherOpen(true) }
+                sectionDestinations={ currentSectionDestinations }
+              />
+              <main className='min-h-0 grow overflow-y-auto'>
+                <Suspense fallback={ <SuspenseLoading/> }>
+                  <Outlet/>
+                </Suspense>
+              </main>
+            </div>
+          </ImportReviewProvider>
           <CommandLauncher
             visible={ commandLauncherOpen }
             commands={ commands }

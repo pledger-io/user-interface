@@ -173,7 +173,7 @@ export const sectionDestinations: SectionDestination[] = [
     to: '/upload',
     icon: 'mdi:file-table-outline',
     labelKey: 'page.title.import.overview',
-    descriptionKey: 'page.nav.settings.import.status',
+    descriptionKey: 'page.import.history',
     keywords: ['import', 'overview', 'history'],
     aliases: ['import history', 'import status'],
     matchPrefixes: ['/upload']

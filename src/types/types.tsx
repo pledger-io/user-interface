@@ -226,11 +226,24 @@ export type AccountReview = {
   decisions: MappingDecision[]
 }
 
+export type AutomaticImportSource = {
+  name: string,
+  accountName: string,
+  lastCheck?: string,
+  lastCompletedImport?: string,
+  backlog: number,
+  awaitingReview: boolean
+}
+
 export type ImportJob = Identifiable & {
+  source?: string,
+  targetAccountId?: number,
+  pendingDecisions?: number,
+  affectedTransactions?: number,
   status?: 'SETUP' | 'QUEUED' | 'IMPORTING' | 'REVIEW' | 'COMPLETED' | 'FAILED',
   slug: string,
   created: string,
-  finished: string,
+  finished?: string,
   balance: {
     income: number,
     expense: number
