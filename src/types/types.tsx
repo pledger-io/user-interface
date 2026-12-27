@@ -198,7 +198,36 @@ export type BatchConfig = Identifiable & {
   file: string
 }
 
+export type MappingReference = {
+  jobSlug: string,
+  taskId: string
+}
+
+export type MappingExample = {
+  date: string,
+  amount: number,
+  currency: string,
+  description?: string,
+  targetAccountId: number,
+  targetAccountName: string
+}
+
+export type MappingDecision = {
+  name: string,
+  maskedIdentifier?: string,
+  affectedTransactions?: number,
+  tasks: MappingReference[],
+  examples: MappingExample[]
+}
+
+export type AccountReview = {
+  pendingDecisions: number,
+  affectedTransactions?: number,
+  decisions: MappingDecision[]
+}
+
 export type ImportJob = Identifiable & {
+  status?: 'SETUP' | 'QUEUED' | 'IMPORTING' | 'REVIEW' | 'COMPLETED' | 'FAILED',
   slug: string,
   created: string,
   finished: string,

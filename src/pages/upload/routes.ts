@@ -17,6 +17,11 @@ const routes = {
       Component: lazy(() => import('./upload-form'))
     },
     {
+      id: 'upload-review',
+      path: 'review',
+      Component: lazy(() => import('./upload-form'))
+    },
+    {
       id: 'upload-results',
       path: ':slug/result',
       loader: async ( { params: { slug } } ) => {

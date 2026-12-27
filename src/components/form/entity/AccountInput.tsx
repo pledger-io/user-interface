@@ -27,6 +27,7 @@ type AccountInputProps = FieldType & {
   title?: string,
   className?: string,
   inputOnly?: boolean,
+  placeholder?: string,
   onChange?: (_: any) => void
 }
 
@@ -37,7 +38,7 @@ export const AccountInput: FC<AccountInputProps> = (props) => {
   const [field, errors, onChange] = useInputField({ onChange: props.onChange, field: props })
   const [foundAccounts, setFoundAccounts] = React.useState<Account[]>([])
   const autoCompleteRef = useRef<AutoComplete>(null)
-  const { success } = useNotification()
+  const { success, warning } = useNotification()
   const [numberOfResults, _] = useSessionStorage(20, AvailableSetting.AutocompleteLimit)
 
 
@@ -51,6 +52,10 @@ export const AccountInput: FC<AccountInputProps> = (props) => {
       }
     })
       .then(page => setFoundAccounts(page.content))
+      .catch(() => {
+        setFoundAccounts([])
+        warning('Account.lookupError')
+      })
   }
 
   const onCreate = () => {
@@ -81,6 +86,8 @@ export const AccountInput: FC<AccountInputProps> = (props) => {
       </label> }
 
       <AutoComplete id={ props.id }
+                    placeholder={ props.placeholder && i10n(props.placeholder) }
+                    aria-label={ props.placeholder && i10n(props.placeholder) }
                     ref={ autoCompleteRef }
                     className='w-full [&>*]:w-full'
                     onClear={ () => onChange({
