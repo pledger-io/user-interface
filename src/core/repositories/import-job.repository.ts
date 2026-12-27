@@ -1,5 +1,5 @@
 import RestAPI from "./rest-api";
-import { BatchConfig, ImportJob, ImportJobTask, PagedResponse, Transaction } from "../../types/types";
+import { AccountReview, BatchConfig, ImportJob, ImportJobTask, MappingReference, PagedResponse, Transaction } from "../../types/types";
 
 type ImportJobPage = PagedResponse<ImportJob>
 type TransactionPage = PagedResponse<Transaction>
@@ -13,6 +13,11 @@ const ImportJobRepository = (api => {
         offset, numberOfResults
       }
     }),
+    review: (jobSlug?: string) => api.get<AccountReview>('batch-importer/account-review', {
+      params: { jobSlug }
+    }),
+    resolve: ({ jobSlug, taskId }: MappingReference, accountId: number) =>
+      api.post<MappingReference & { accountId: number }, void>('batch-importer/account-review', { jobSlug, taskId, accountId }),
     tasks: (slug: string) => api.get<ImportJobTask[]>(`batch-importer/${slug}/tasks`),
     completeTask: (slug: string, task: ImportJobTask) => api.post(`batch-importer/${slug}/tasks`, task),
     delete: (slug: string) => api.delete(`batch-importer/${ slug }`),

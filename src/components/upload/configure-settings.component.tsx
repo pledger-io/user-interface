@@ -1,5 +1,5 @@
 import { Dropdown } from "primereact/dropdown";
-import React from "react";
+import React, { useState } from "react";
 import { i10n } from "../../config/prime-locale";
 import { useNotification } from "../../context/notification-context";
 import ImportJobRepository from "../../core/repositories/import-job.repository";
@@ -93,7 +93,14 @@ const ColumnMappingComponent = (props: any) => {
   </>
 }
 
-const ConfigureSettingsComponent = ({ slug, task }: { slug: string, task: ImportJobTask }) => {
+type SettingsProps = {
+  slug: string,
+  task: ImportJobTask,
+  onConfigured: () => void
+}
+
+const ConfigureSettingsComponent = ({ slug, task, onConfigured }: SettingsProps) => {
+  const [saving, setSaving] = useState(false)
   const { warning } = useNotification()
 
   const importConfigurationTask = task as ImportConfiguration
@@ -115,13 +122,14 @@ const ConfigureSettingsComponent = ({ slug, task }: { slug: string, task: Import
       }
     }
 
+    if (saving) return
+    setSaving(true)
     ImportJobRepository.completeTask(slug, updatedConfiguration)
-      .then(() => {
-        setTimeout(() => {
-          document.location.reload()
-        }, 2000)
+      .then(onConfigured)
+      .catch(() => {
+        setSaving(false)
+        warning('page.user.profile.import.error')
       })
-      .catch(() => warning('page.user.profile.import.error'))
   }
 
   const configuration = importConfigurationTask.variables
@@ -168,7 +176,7 @@ const ConfigureSettingsComponent = ({ slug, task }: { slug: string, task: Import
       </div>
 
       <div className='flex justify-end'>
-        <SubmitButton label='common.action.next' icon={ 'mdi:skip-next' } iconPos='right' />
+        <SubmitButton loading={ saving } disabled={ saving } label='common.action.next' icon={ 'mdi:skip-next' } iconPos='right' />
       </div>
     </Form>
   </>

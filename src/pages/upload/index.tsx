@@ -69,7 +69,10 @@ const BatchOverview = () => {
     <ConfirmDialog className='max-w-100'/>
 
     <Card header={ header } className='my-4 mx-2'>
-      <div className='flex justify-end'>
+      <div className='flex flex-wrap gap-2 justify-end'>
+        <NavLink to='/upload/review' className='p-button p-button-outlined p-button-sm mb-4! gap-1 items-center'>
+          <Icon icon='mdi:account-check-outline'/> { i10n('page.import.review.all') }
+        </NavLink>
         <NavLink to={ '/upload/create' }
                  className='p-button p-button-success p-button-sm mb-4! gap-1 items-center'>
           <Icon icon={ 'mdi-plus' } size={ .8 }/> { i10n('page.settings.import.new') }
