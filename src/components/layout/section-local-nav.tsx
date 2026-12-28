@@ -1,5 +1,7 @@
 import { Icon } from "@iconify-icon/react";
 import React, { useMemo, useState } from "react";
+import { Badge } from "primereact/badge";
+import { useImportReview } from "../../context/import-review-context";
 import { Dialog } from "primereact/dialog";
 import { NavLink, useLocation } from "react-router";
 import { i10n } from "../../config/prime-locale";
@@ -11,6 +13,7 @@ type SectionLocalNavProps = {
 
 const SectionLocalNav = ({ destinations }: SectionLocalNavProps) => {
   const location = useLocation()
+  const { summary } = useImportReview()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const activeDestinationId = useMemo(() => {
@@ -37,6 +40,12 @@ const SectionLocalNav = ({ destinations }: SectionLocalNavProps) => {
     return translated
   }
 
+  const destinationLabel = (destination: SectionDestination) => <>
+    { translate(destination.labelKey) }
+    { destination.id === 'transactions.upload-overview' && !!summary?.pendingDecisions &&
+      <Badge className='ml-2' value={ summary.pendingDecisions }/> }
+  </>
+
   const sectionPagesLabel = translate('layout.navigation.section.pages')
   const activeLabel = destinations.find(destination => destination.id === activeDestinationId)?.labelKey
 
@@ -52,7 +61,7 @@ const SectionLocalNav = ({ destinations }: SectionLocalNavProps) => {
               ? 'ui-interactive-active'
               : ''
           }` }>
-          { translate(destination.labelKey) }
+          { destinationLabel(destination) }
         </NavLink>
       }) }
     </div>
@@ -88,7 +97,7 @@ const SectionLocalNav = ({ destinations }: SectionLocalNavProps) => {
                   : ''
               }` }>
               <Icon icon={ destination.icon } width='1.1em'/>
-              <span>{ translate(destination.labelKey) }</span>
+              <span>{ destinationLabel(destination) }</span>
             </NavLink>
           }) }
         </div>

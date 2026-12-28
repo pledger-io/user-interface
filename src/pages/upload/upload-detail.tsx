@@ -16,8 +16,8 @@ const ImportJobResultOverview = () => {
 
   return <>
     <BreadCrumbs>
-      <BreadCrumbItem label='page.nav.settings'/>
-      <BreadCrumbItem label='page.nav.settings.import' href='/upload'/>
+      <BreadCrumbItem label='page.nav.transactions'/>
+      <BreadCrumbItem label='page.title.import.overview' href='/upload'/>
       <BreadCrumbItem label='page.nav.settings.import.status'/>
     </BreadCrumbs>
 

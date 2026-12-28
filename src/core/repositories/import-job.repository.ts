@@ -1,7 +1,7 @@
 import RestAPI from "./rest-api";
-import { AccountReview, BatchConfig, ImportJob, ImportJobTask, MappingReference, PagedResponse, Transaction } from "../../types/types";
+import { AccountReview, AutomaticImportSource, BatchConfig, ImportJob, ImportJobTask, MappingReference, PagedResponse, Transaction } from "../../types/types";
 
-type ImportJobPage = PagedResponse<ImportJob>
+export type ImportJobPage = PagedResponse<ImportJob> & { automaticSources?: AutomaticImportSource[] }
 type TransactionPage = PagedResponse<Transaction>
 
 const ImportJobRepository = (api => {

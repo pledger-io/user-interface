@@ -3,6 +3,7 @@ import { Message } from "primereact/message";
 import { useEffect, useState } from "react";
 import { useNavigate, useRevalidator } from "react-router";
 import { i10n } from "../../config/prime-locale";
+import { useImportReview } from "../../context/import-review-context";
 import { useNotification } from "../../context/notification-context";
 import ImportJobRepository from "../../core/repositories/import-job.repository";
 import { AccountReview, ImportJob, ImportJobTask } from "../../types/types";
@@ -12,6 +13,7 @@ import ConfigureSettingsComponent from "./configure-settings.component";
 import CreateMissingAccount from "./create-missing-account";
 
 const ReviewQueue = ({ slug }: { slug?: string }) => {
+  const { update, refresh: refreshSummary } = useImportReview()
   const [review, setReview] = useState<AccountReview>()
   const [total, setTotal] = useState(0)
   const [failed, setFailed] = useState(false)
@@ -29,6 +31,8 @@ const ReviewQueue = ({ slug }: { slug?: string }) => {
     ImportJobRepository.review(slug)
       .then(queue => {
         if (!active) return
+        if (!slug) update(queue)
+        else if (revision > 0) refreshSummary()
         setReview(queue)
         setTotal(current => Math.max(current, queue.pendingDecisions))
       })
@@ -36,7 +40,7 @@ const ReviewQueue = ({ slug }: { slug?: string }) => {
         if (active) setFailed(true)
       })
     return () => { active = false }
-  }, [slug, revision])
+  }, [slug, revision, update, refreshSummary])
 
   if (!review && !failed) return <Loading/>
   const decision = review?.decisions[0]
@@ -45,7 +49,7 @@ const ReviewQueue = ({ slug }: { slug?: string }) => {
       <Message severity={ failed ? 'error' : 'success' }
                text={ i10n(failed ? 'page.import.review.loadError' : total ? 'page.import.review.done' : 'page.import.review.empty') }/>
       <div className='flex gap-2'>
-        <Button text label='page.nav.settings.import' onClick={ () => navigate('/upload') }/>
+        <Button text label='page.title.import.overview' onClick={ () => navigate('/upload') }/>
         { failed && <Button label='common.action.retry' icon='mdi:refresh' onClick={ refresh }/> }
       </div>
     </div>

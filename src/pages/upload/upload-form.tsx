@@ -30,8 +30,8 @@ const ImportJobFormView = () => {
 
   return <>
     <BreadCrumbs>
-      <BreadCrumbItem label={ reviewing ? 'page.nav.transactions' : 'page.nav.settings' }/>
-      <BreadCrumbItem label='page.nav.settings.import' href='/upload'/>
+      <BreadCrumbItem label='page.nav.transactions'/>
+      <BreadCrumbItem label='page.title.import.overview' href='/upload'/>
       <BreadCrumbItem label={ reviewing ? title : 'page.nav.settings.import.start' }/>
     </BreadCrumbs>
 
