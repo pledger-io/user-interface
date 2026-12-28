@@ -193,9 +193,16 @@ export type Rule = Identifiable & {
   changes: RuleChange[]
 }
 
+export type ImportPreferences = {
+  accountId: number,
+  applyRules: boolean,
+  generateAccounts: boolean
+}
+
 export type BatchConfig = Identifiable & {
+  type: string
   name: string
-  file: string
+  fileCode: string
 }
 
 export type MappingReference = {

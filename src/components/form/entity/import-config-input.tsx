@@ -28,7 +28,7 @@ const ImportConfigInput = (props: Readonly<ImportConfigInputProps>) => {
 
   const loadConfigs = () => {
     ImportJobRepository.getImportConfigs()
-      .then(setImportConfig)
+      .then(configs => setImportConfig(configs.filter(config => config.type !== 'Bank')))
       .catch(console.error)
   }
   useEffect(loadConfigs, [])
@@ -80,6 +80,7 @@ const UploadConfigDialog = ({ ref, callback }: { ref: Ref<DialogOptions>, callba
   }));
 
   const onCreate = ({ name, type }: any) => {
+    if (!uploadToken) return
     ImportJobRepository.createImportConfig({
       type: type || 'CSVImportProvider',
       fileCode: uploadToken,
