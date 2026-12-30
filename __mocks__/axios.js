@@ -2,6 +2,7 @@ import { vi } from "vitest";
 
 const mockedAxios = vi.hoisted(() => ({
     get: vi.fn(() => Promise.resolve({data: {}})),
+    delete: vi.fn(),
     post: vi.fn(() => Promise.resolve({data: {}})),
 }));
 
@@ -14,6 +15,7 @@ vi.mock('axios', async () => {
                 ...actual.default.create(),
                 get: mockedAxios.get,
                 post: mockedAxios.post,
+                delete: mockedAxios.delete,
             })),
         },
     };

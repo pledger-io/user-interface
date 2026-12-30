@@ -19,6 +19,18 @@ export const importPreferences = ({ account, applyRules, generateAccounts }: Pre
   }
 }
 
+export const PreferenceSwitches = ({ preferences }: { preferences?: Partial<ImportPreferences> }) => <>
+  <div className='flex gap-2 items-center'>
+    <Input.Toggle id='applyRules' label={ i10n('ImportConfig.Json.applyRules') } value={ preferences?.applyRules ?? false }/>
+    { i10n('ImportConfig.Json.applyRules') }
+  </div>
+  <div className='flex gap-2 items-center'>
+    <Input.Toggle id='generateAccounts' label={ i10n('ImportConfig.Json.generateAccount') } value={ preferences?.generateAccounts ?? false }/>
+    { i10n('ImportConfig.Json.generateAccount') }
+  </div>
+  <small className='text-muted'>{ i10n('page.import.preferences.review') }</small>
+</>
+
 const ImportPreferenceFields = ({ preferences }: { preferences?: Partial<ImportPreferences> }) => {
   const accountId = preferences?.accountId
   const account = useMemo(() => accountId ? { id: accountId } : undefined, [accountId])
@@ -27,15 +39,7 @@ const ImportPreferenceFields = ({ preferences }: { preferences?: Partial<ImportP
     <legend className='text-lg font-medium'>{ i10n('page.import.preferences') }</legend>
     <Entity.ManagedAccount id='account' title='ImportConfig.Json.account' value={ account } required/>
 
-    <div className='flex gap-2 items-center'>
-      <Input.Toggle id='applyRules' label={ i10n('ImportConfig.Json.applyRules') } value={ preferences?.applyRules ?? false }/>
-      { i10n('ImportConfig.Json.applyRules') }
-    </div>
-    <div className='flex gap-2 items-center'>
-      <Input.Toggle id='generateAccounts' label={ i10n('ImportConfig.Json.generateAccount') } value={ preferences?.generateAccounts ?? false }/>
-      { i10n('ImportConfig.Json.generateAccount') }
-    </div>
-    <small className='text-muted'>{ i10n('page.import.preferences.review') }</small>
+    <PreferenceSwitches preferences={ preferences }/>
   </fieldset>
 }
 

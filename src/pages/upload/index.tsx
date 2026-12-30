@@ -14,7 +14,7 @@ import ImportHistory from "../../components/upload/import-history";
 import { i10n } from "../../config/prime-locale";
 import { useImportReview } from "../../context/import-review-context";
 import { useNotification } from "../../context/notification-context";
-import ImportJobRepository, { ImportJobPage } from "../../core/repositories/import-job.repository";
+import ImportJobRepository, { ImportJobPage, statusOf } from "../../core/repositories/import-job.repository";
 import useQueryParam from "../../hooks/query-param.hook";
 import { AvailableSetting } from "../../types/types";
 
@@ -27,7 +27,7 @@ const ReviewBanner = () => {
   if (!summary?.pendingDecisions) return null
 
   const { pendingDecisions, affectedTransactions } = summary
-  return <div className='flex flex-wrap gap-3 items-center p-3 mb-4 border rounded-md bg-amber-50 border-amber-300 text-amber-900'>
+  return <div className='flex flex-wrap gap-3 items-center p-3 grow border rounded-md bg-amber-50 border-amber-300 text-amber-900'>
     <Icon icon='mdi:alert-circle-outline' width='1.3em'/>
     <div className='grow'>
       <strong>{ i10n(pendingDecisions === 1 ? 'page.import.oneAccount' : 'page.import.accounts')
@@ -58,7 +58,7 @@ const BatchOverview = () => {
       .then(result => {
         if (!current) return
         setHistory(result)
-        if (result.content.some(job => job.status === 'IMPORTING' || job.status === 'QUEUED')) {
+        if (result.content.some(job => statusOf(job) === 'IMPORTING' || statusOf(job) === 'QUEUED')) {
           timer = setTimeout(() => {
             setRevision(value => value + 1)
             refresh()
@@ -105,14 +105,18 @@ const BatchOverview = () => {
     <ConfirmDialog className='max-w-100'/>
 
     <Card header={ header } className='my-4 mx-2'>
-      <div className='flex flex-wrap gap-2 items-center justify-between mb-4'>
-        <h2 className='text-lg font-medium'>{ i10n('page.import.history') }</h2>
+      <div className='flex flex-wrap gap-2 items-center justify-end mb-4'>
+        <ReviewBanner/>
         <NavLink to='/upload/create' className='p-button p-button-success p-button-sm gap-1 items-center'>
           <Icon icon='mdi:plus'/> { i10n('page.nav.settings.import') }
         </NavLink>
       </div>
 
-      <ReviewBanner/>
+      <AutomaticSources revision={ revision } onRefresh={ () => {
+        setRevision(value => value + 1)
+        refresh()
+      } }/>
+      <h2 className='text-lg font-medium mb-3'>{ i10n('page.import.history') }</h2>
       { failed ? <div className='flex items-center gap-2'>
         <Message severity='error' text={ i10n('page.import.historyError') }/>
         <Button label='common.action.retry' icon='mdi:refresh' onClick={ () => setRevision(value => value + 1) }/>
@@ -121,7 +125,6 @@ const BatchOverview = () => {
         { !!history?.info.records && history.info.records > numberOfResults &&
           <Paginator totalRecords={ history.info.records } rows={ numberOfResults } first={ offset }
                      onPageChange={ event => navigate('?page=' + (event.page + 1)) }/> }
-        <AutomaticSources sources={ history?.automaticSources }/>
       </> }
     </Card>
   </>

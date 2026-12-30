@@ -233,15 +233,6 @@ export type AccountReview = {
   decisions: MappingDecision[]
 }
 
-export type AutomaticImportSource = {
-  name: string,
-  accountName: string,
-  lastCheck?: string,
-  lastCompletedImport?: string,
-  backlog: number,
-  awaitingReview: boolean
-}
-
 export type ImportJob = Identifiable & {
   source?: string,
   targetAccountId?: number,

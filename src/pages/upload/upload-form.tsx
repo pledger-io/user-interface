@@ -1,9 +1,11 @@
 import { Card } from "primereact/card";
-import { useEffect } from "react";
-import { useLoaderData, useMatch, useNavigate } from "react-router";
+import { useEffect, useState } from "react";
+import { useLoaderData, useMatch, useNavigate, useSearchParams } from "react-router";
 import BreadCrumbItem from "../../components/breadcrumb/breadcrumb-item.component";
 import BreadCrumbs from "../../components/breadcrumb/breadcrumb.component";
 import AnalyzeTransactions from "../../components/upload/analyze-transactions";
+import BankSetup from "../../components/upload/bank-setup";
+import ImportSources from "../../components/upload/import-sources";
 import UploadTransactionsComponent from "../../components/upload/upload-transactions";
 import { i10n } from "../../config/prime-locale";
 import { useNotification } from "../../context/notification-context";
@@ -15,7 +17,12 @@ const ImportJobFormView = () => {
   const reviewing = reviewAll || importJob?.status === 'REVIEW'
   const navigate = useNavigate()
   const { success } = useNotification()
-  const title = reviewing ? 'page.import.review.title' : 'page.nav.settings.import'
+  const [params] = useSearchParams()
+  const source = params.get('source')
+  const [choosing, setChoosing] = useState(false)
+  const title = reviewing ? 'page.import.review.title'
+    : !importJob && source === 'bank' ? choosing ? 'page.bank.choose' : 'page.bank.title'
+      : 'page.nav.settings.import'
 
   useEffect(() => {
     if (importJob?.finished || importJob?.status === 'COMPLETED') {
@@ -32,13 +39,15 @@ const ImportJobFormView = () => {
     <BreadCrumbs>
       <BreadCrumbItem label='page.nav.transactions'/>
       <BreadCrumbItem label='page.title.import.overview' href='/upload'/>
-      <BreadCrumbItem label={ reviewing ? title : 'page.nav.settings.import.start' }/>
+      <BreadCrumbItem label={ title }/>
     </BreadCrumbs>
 
     <Card header={ header } className='my-4 mx-2'>
       { importJob || reviewAll
         ? <AnalyzeTransactions key={ importJob?.slug } importJob={ importJob }/>
-        : <UploadTransactionsComponent/> }
+        : source === 'csv' ? <UploadTransactionsComponent/>
+          : source === 'bank' ? <BankSetup onChoosing={ setChoosing }/>
+            : <ImportSources/> }
     </Card>
   </>
 }

@@ -28,7 +28,7 @@ const ImportConfigInput = (props: Readonly<ImportConfigInputProps>) => {
 
   const loadConfigs = () => {
     ImportJobRepository.getImportConfigs()
-      .then(configs => setImportConfig(configs.filter(config => config.type !== 'Bank')))
+      .then(configs => setImportConfig(configs.filter(config => config.type !== 'Bank' && config.type !== 'RemoteBankImportProvider')))
       .catch(console.error)
   }
   useEffect(loadConfigs, [])

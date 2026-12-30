@@ -5,7 +5,7 @@ import { useNavigate, useRevalidator } from "react-router";
 import { i10n } from "../../config/prime-locale";
 import { useImportReview } from "../../context/import-review-context";
 import { useNotification } from "../../context/notification-context";
-import ImportJobRepository from "../../core/repositories/import-job.repository";
+import ImportJobRepository, { statusOf } from "../../core/repositories/import-job.repository";
 import { AccountReview, ImportJob, ImportJobTask } from "../../types/types";
 import { Button } from "../layout/button";
 import Loading from "../layout/loading.component";
@@ -74,7 +74,7 @@ const AnalyzeTransactions = ({ importJob }: { importJob?: ImportJob }) => {
     let timer: ReturnType<typeof setTimeout>
     const poll = () => { timer = setTimeout(() => revalidate(), 1500) }
 
-    if (importJob.status === 'QUEUED' || importJob.status === 'IMPORTING') {
+    if (statusOf(importJob) === 'QUEUED' || statusOf(importJob) === 'IMPORTING') {
       poll()
     } else {
       ImportJobRepository.tasks(importJob.slug)

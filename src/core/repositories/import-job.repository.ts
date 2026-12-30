@@ -1,9 +1,13 @@
-import { AttachmentRepository } from "../RestAPI";
 import RestAPI from "./rest-api";
-import { AccountReview, AutomaticImportSource, BatchConfig, ImportJob, ImportJobTask, ImportPreferences, MappingReference, PagedResponse, Transaction } from "../../types/types";
+import { AccountReview, BatchConfig, ImportJob, ImportJobTask, MappingReference, PagedResponse, Transaction } from "../../types/types";
 
-export type ImportJobPage = PagedResponse<ImportJob> & { automaticSources?: AutomaticImportSource[] }
+export type ImportJobPage = PagedResponse<ImportJob>
 type TransactionPage = PagedResponse<Transaction>
+
+export const statusOf = (job: ImportJob) => {
+  const status = job.status ?? (job.finished ? 'COMPLETED' : 'SETUP')
+  return job.source === 'RemoteBankImportProvider' && status === 'SETUP' ? 'QUEUED' : status
+}
 
 const ImportJobRepository = (api => {
   const createImportConfig = (config: Pick<BatchConfig, 'name' | 'type' | 'fileCode'>) =>
@@ -36,12 +40,6 @@ const ImportJobRepository = (api => {
     }),
 
     runTransactionRules: (slug: string) => api.get(`batch-importer/${ slug }/transactions/run-rule-automation`, {}),
-
-    saveBankPreferences: async (name: string, preferences: ImportPreferences) => {
-      const file = new File([JSON.stringify(preferences)], 'preferences.json', { type: 'application/json' })
-      const { fileCode } = await AttachmentRepository.upload(file)
-      return createImportConfig({ name, type: 'Bank', fileCode })
-    },
 
     getImportConfigs: (): Promise<BatchConfig[]> => api.get('batch-importer-config'),
     createImportConfig,

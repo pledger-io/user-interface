@@ -6,11 +6,10 @@ import { useEffect, useState } from "react";
 import { NavLink } from "react-router";
 import { i10n } from "../../config/prime-locale";
 import AccountRepository from "../../core/repositories/account-repository";
+import { statusOf } from "../../core/repositories/import-job.repository";
 import { AccountRef, ImportJob } from "../../types/types";
 import DateComponent from "../format/date.component";
 import { Button } from "../layout/button";
-
-const statusOf = (job: ImportJob) => job.status ?? (job.finished ? 'COMPLETED' : 'SETUP')
 
 const statusLabel = (job: ImportJob) => {
   const status = statusOf(job)
@@ -70,7 +69,8 @@ const ImportHistory = ({ jobs, onDelete }: HistoryProps) => {
             body={ (job: ImportJob) => <DateComponent date={ job.created + 'T00:00:00' }/> }/>
     <Column header={ i10n('page.import.target') } field='target'/>
     <Column header={ i10n('page.import.source') }
-            body={ (job: ImportJob) => <span title={ job.config?.name }>{ job.source || job.config?.name || job.slug }</span> }/>
+            body={ (job: ImportJob) => <span title={ job.config?.name }>{ job.source === 'RemoteBankImportProvider'
+              ? `open-banking.io · ${ job.config.name }` : job.source || job.config?.name || job.slug }</span> }/>
     <Column header={ i10n('page.import.status') } body={ statusLabel }/>
     <Column align='right' body={ action }/>
     <Column bodyClassName='w-[2rem]'

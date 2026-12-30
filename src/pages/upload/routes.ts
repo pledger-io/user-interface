@@ -17,6 +17,11 @@ const routes = {
       Component: lazy(() => import('./upload-form'))
     },
     {
+      id: 'upload-bank',
+      path: 'bank/:linkId/manage',
+      Component: lazy(() => import('./bank-connection'))
+    },
+    {
       id: 'upload-review',
       path: 'review',
       Component: lazy(() => import('./upload-form'))
