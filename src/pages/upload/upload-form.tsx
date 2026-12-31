@@ -22,7 +22,7 @@ const ImportJobFormView = () => {
   const [choosing, setChoosing] = useState(false)
   const title = reviewing ? 'page.import.review.title'
     : !importJob && source === 'bank' ? choosing ? 'page.bank.choose' : 'page.bank.title'
-      : 'page.nav.settings.import'
+      : !importJob && source === 'csv' ? 'page.bank.csv' : 'page.nav.settings.import'
 
   useEffect(() => {
     if (importJob?.finished || importJob?.status === 'COMPLETED') {
