@@ -234,6 +234,7 @@ export type AccountReview = {
 }
 
 export type ImportJob = Identifiable & {
+  fileCode?: string,
   source?: string,
   targetAccountId?: number,
   pendingDecisions?: number,

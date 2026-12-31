@@ -122,7 +122,7 @@ const AnalyzeTransactions = ({ importJob }: { importJob?: ImportJob }) => {
       <span className='py-3 px-5'>{ i10n('page.nav.settings.import.start') }</span>
       <span className='py-3 px-5 border-b-blue-300 border-b'>{ i10n('page.settings.import.analyze.settings') }</span>
     </div>
-    <ConfigureSettingsComponent task={ task } slug={ importJob.slug } onConfigured={ () => {
+    <ConfigureSettingsComponent task={ task } slug={ importJob.slug } fileCode={ importJob.fileCode } onConfigured={ () => {
       setTask(undefined)
       revalidate()
     } }/>

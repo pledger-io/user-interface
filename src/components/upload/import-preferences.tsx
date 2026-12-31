@@ -35,11 +35,14 @@ const ImportPreferenceFields = ({ preferences }: { preferences?: Partial<ImportP
   const accountId = preferences?.accountId
   const account = useMemo(() => accountId ? { id: accountId } : undefined, [accountId])
 
-  return <fieldset className='flex flex-col gap-3'>
+  return <fieldset className='min-w-0 border rounded-md p-4'>
     <legend className='text-lg font-medium'>{ i10n('page.import.preferences') }</legend>
-    <Entity.ManagedAccount id='account' title='ImportConfig.Json.account' value={ account } required/>
-
-    <PreferenceSwitches preferences={ preferences }/>
+    <div className='grid md:grid-cols-2 gap-5'>
+      <Entity.ManagedAccount id='account' title='ImportConfig.Json.account' value={ account } required className='min-w-0'/>
+      <div className='flex flex-col gap-3 md:border-l md:pl-5'>
+        <PreferenceSwitches preferences={ preferences }/>
+      </div>
+    </div>
   </fieldset>
 }
 
