@@ -110,7 +110,7 @@ const CreateMissingAccount = ({ decision, current, total, onRefresh }: ReviewPro
     }
   }
 
-  return <div className='max-w-[55rem] mx-auto'>
+  return <div className='max-w-220 mx-auto'>
     <div className='flex items-center justify-between gap-2 mb-3'>
       <h2 className='font-bold text-xl'>{ i10n('page.import.review.question') }</h2>
       <span className='rounded-full bg-blue-50 text-blue-800 px-3 py-1 whitespace-nowrap' aria-live='polite'>
