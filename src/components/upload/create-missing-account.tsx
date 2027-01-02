@@ -127,7 +127,7 @@ const CreateMissingAccount = ({ decision, current, total, onRefresh }: ReviewPro
             <RadioButton inputId='existing' name='choice' checked={ !creating } onChange={ () => changeMode(false) }/>
             <label htmlFor='existing' className='font-bold'>{ i10n('page.import.review.existing') }</label>
           </div>
-          { !creating && <Entity.Account id='account' type={ ['debtor', 'creditor', 'mortgage', 'loan', 'default', 'savings'] } inputOnly
+          { !creating && <Entity.Account id='account' type={ ['debtor', 'creditor', 'mortgage', 'loan', 'default', 'savings', 'joined', 'joined_savings'] } inputOnly
                                          placeholder='page.import.review.search' value={ created }
                                          validators={ [{ label: 'required', validate: (value: Account) => !!value?.id }] }/> }
         </div>

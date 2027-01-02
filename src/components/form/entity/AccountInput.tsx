@@ -20,7 +20,7 @@ const AccountAutocompleteRow = (account: Account) => {
   )
 }
 
-type AccountType = 'debtor' | 'creditor' | 'mortgage' | 'loan' | 'default' | 'savings'
+type AccountType = 'debtor' | 'creditor' | 'mortgage' | 'loan' | 'default' | 'savings' | 'joined' | 'joined_savings'
 type AccountInputProps = FieldType & {
   value?: Account,
   type?: AccountType | AccountType[],
